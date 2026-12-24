@@ -29,10 +29,10 @@ DFIR4vSphere was first presented at the [CoRI&IN 2022](https://conf.cecyf.fr/eve
 
 ## Manual Installation.
 
-DFIR4vSphere uses the VMware PowerCLI module, please install it before using the module:
+DFIR4vSphere uses the VCF PowerCLI module, please install it before using the module:
 
 ```
- Install-Module VMware.PowerCLI -Scope CurrentUser 
+ Install-Module VCF.PowerCLI -Scope CurrentUser 
 ```
 
 Once installed locate your PowerShell modules path with the following command:
@@ -62,7 +62,7 @@ PS> Connect-VIServer %VC_Name%
 Use *docker-compose* to build the image, run the container and mount a volume to retrieve logs:
 
 ```
-sudo docker-compose run dfir4vsphere
+sudo docker compose run dfir4vsphere
 ```
 
 The module is ready to use.

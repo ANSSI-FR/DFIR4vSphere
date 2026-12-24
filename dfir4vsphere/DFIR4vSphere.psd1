@@ -33,7 +33,7 @@ PowerShellVersion = '5.0'
 
 # Modules that must be imported into the global environment prior to importing this module
 RequiredModules = @(
-    @{ModuleName = 'VMware.VimAutomation.Core'; ModuleVersion = '12.0.0.15947286'}
+    @{ModuleName = 'VCF.PowerCLI'; ModuleVersion = '9.1.2.25952617'}
     )
 
 
