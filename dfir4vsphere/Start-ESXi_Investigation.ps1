@@ -42,13 +42,17 @@ Function Start-ESXi_Investigation {
             write-host "Connect to VCenter before launching the collection"
             break
             }
+        $failedEsxHosts = @()
         }
      process
         {
         foreach($esx in $Name)
             {  
+            try
+                {
             "Processing $($esx)"  | Write-Log -LogPath $logfile
             write-host "Processing $($esx)" 
+            $esxhost = $null
             try
                 {
                 $esxhost = Get-VMHost -Name $esx
@@ -406,6 +410,14 @@ Function Start-ESXi_Investigation {
 
                 }
                 }
+                }
+            catch
+                {
+                $ErrorMessage = $_.Exception.Message
+                "Unhandled error while processing $($esx): Item $($_.Exception.ItemName) Error message $($ErrorMessage)" | Write-Log -LogPath $logfile -LogLevel "Error"
+                write-host "Error processing $($esx): $($ErrorMessage)"
+                $failedEsxHosts += $esx
+                }
             }
         }
         end
@@ -437,6 +449,13 @@ Function Start-ESXi_Investigation {
                         }
                     } 
                 
+            }
+
+        if ($failedEsxHosts.Count -gt 0)
+            {
+            "Collection completed with errors: the following hosts could not be fully processed: $($failedEsxHosts -join ', ')" | Write-Log -LogPath $logfile -LogLevel "Error"
+            write-host "Collection completed with errors for: $($failedEsxHosts -join ', ')"
+            throw "ESXi collection incomplete: $($failedEsxHosts.Count) host(s) failed: $($failedEsxHosts -join ', ')"
             }
 
         "Collection completed"  | Write-Log -LogPath $logfile

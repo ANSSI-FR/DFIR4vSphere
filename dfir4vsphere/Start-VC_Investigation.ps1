@@ -106,7 +106,17 @@ Function Start-VC_Investigation {
         if($allvcusers){$allvcusers  | export-csv -NoTypeInformation -Path "$($currentpath)\VC_Users_$($vcname).csv"}
 
 
-        $retention = (Get-AdvancedSetting -entity $global:defaultviserver -Name "event.maxAge").value
+        $retention = $null
+        try
+            {
+            $retention = (Get-AdvancedSetting -entity $global:defaultviserver -Name "event.maxAge" -ErrorAction Stop).value
+            }
+        catch
+            {
+            "Could not read the event.maxAge advanced setting: $($_.Exception.Message)" | Write-Log -LogPath $logfile -LogLevel "Warning"
+            }
+        if ($retention)
+            {
         $timespanfromnow = (New-TimeSpan -Start $StartDate -End (get-date))
         if($timespanfromnow.days -gt $retention)
         {
@@ -116,6 +126,12 @@ Function Start-VC_Investigation {
         else
         {
             "VCenter log retention is $($retention) days" | Write-Log -LogPath $logfile 
+        }
+            }
+        else
+            {
+            write-host "Could not read the VCenter event.maxAge setting, unable to verify the event retention"
+            "VCenter event.maxAge could not be read, unable to verify that the requested period is within the event retention" | Write-Log -LogPath $logfile -LogLevel "Warning"
         }
 
         $totaltimespan = (New-TimeSpan -Start $StartDate -End $Enddate)

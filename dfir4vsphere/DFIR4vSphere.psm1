@@ -77,9 +77,9 @@ Function Test-VCconnection {
         (         
         
             [Parameter(Mandatory = $true)]
-            [VMware.VimAutomation.ViCore.Impl.V1.Inventory.InventoryItemImpl[]]$Entities,
+            [object[]]$Entities,
             [Parameter(Mandatory = $true)]
-            [VMware.Vim.ViewBase[]]$eventMgr,
+            [object]$eventMgr,
             [Parameter(Mandatory=$true)]
             [DateTime]$Enddate,
             [Parameter(Mandatory=$true)]
