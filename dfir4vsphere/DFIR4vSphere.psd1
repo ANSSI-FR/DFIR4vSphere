@@ -8,7 +8,7 @@
 RootModule = '.\DFIR4vSphere.psm1'
 
 # Version number of this module.
-ModuleVersion = '1.1.0'
+ModuleVersion = '1.2.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core', 'Desktop'
@@ -67,6 +67,8 @@ PrivateData = @{
         # ReleaseNotes of this module
         ReleaseNotes ='
         1.0.0 - Initial release
+        1.1.0 - Bad VIB(e) edition: VIB signature check, docker container
+        1.2.0 - Reliability release
          '
 
 
